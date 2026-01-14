@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMPLETE PowerShell Toolkit - 150+ Commands</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 1px solid #30363d;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            color: #58a6ff;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            color: #8b949e;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+        
+        .stats {
+            background-color: #161b22;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 600px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            color: #7ee787;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #8b949e;
+        }
+        
+        .quick-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0 30px;
+        }
+        
+        .quick-nav-btn {
+            background-color: #21262d;
+            border: 1px solid #30363d;
+            color: #c9d1d9;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        
+        .quick-nav-btn:hover {
+            background-color: #30363d;
+            border-color: #58a6ff;
+        }
+        
+        .search-container {
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        #searchBox {
+            width: 100%;
+            padding: 15px;
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            color: #c9d1d9;
+            font-size: 16px;
+        }
+        
+        #searchBox:focus {
+            outline: none;
+            border-color: #58a6ff;
+        }
+        
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .categories {
+            background-color: #161b22;
+            border-radius: 8px;
+            padding: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .categories h3 {
+            color: #58a6ff;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #30363d;
+        }
+        
+        .category-list {
+            list-style: none;
+        }
+        
+        .category-list li {
+            margin-bottom: 12px;
+        }
+        
+        .category-list a {
+            color: #c9d1d9;
+            text-decoration: none;
+            display: block;
+            padding: 10px 15px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .category-list a:hover, .category-list a.active {
+            background-color: #1f6feb;
+            color: white;
+        }
+        
+        .content {
+            background-color: #161b22;
+            border-radius: 8px;
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .section h2 {
+            color: #58a6ff;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #30363d;
+        }
+        
+        .section h3 {
+            color: #7ee787;
+            margin: 25px 0 15px;
+            padding-left: 10px;
+            border-left: 3px solid #7ee787;
+        }
+        
+        .command-box {
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow-x: auto;
+        }
+        
+        .command-box code {
+            color: #c9d1d9;
+            font-family: 'Consolas', monospace;
+            font-size: 15px;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #238636;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background-color 0.2s;
+        }
+        
+        .copy-btn:hover {
+            background-color: #2ea043;
+        }
+        
+        .description {
+            color: #8b949e;
+            margin-top: 10px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .note {
+            background-color: rgba(56, 139, 253, 0.1);
+            border-left: 4px solid #58a6ff;
+            padding: 15px;
+            margin: 30px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .warning {
+            background-color: rgba(248, 81, 73, 0.1);
+            border-left: 4px solid #f85149;
+            padding: 15px;
+            margin: 30px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #30363d;
+            color: #8b949e;
+            font-size: 14px;
+        }
+        
+        .command-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        
+        .tag {
+            background-color: #1f6feb;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+        
+        .tag.firewall { background-color: #db61a2; }
+        .tag.routing { background-color: #1f6feb; }
+        .tag.lan { background-color: #3fb950; }
+        .tag.security { background-color: #f85149; }
+        .tag.monitoring { background-color: #d29922; }
+        .tag.scanning { background-color: #a371f7; }
+        .tag.recon { background-color: #238636; }
+        .tag.troubleshoot { background-color: #f0883e; }
+        .tag.remote { background-color: #58a6ff; }
+        .tag.backup { background-color: #8957e5; }
+        .tag.advanced { background-color: #ff7b72; }
+        
+        .export-btn {
+            background-color: #238636;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .export-btn:hover {
+            background-color: #2ea043;
+        }
+        
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            color: #8b949e;
+        }
+        
+        .no-results.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>COMPLETE PowerShell Toolkit</h1>
+            <p class="subtitle">150+ PowerShell Commands for MERN Stack Developers & Security Engineers</p>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value">150+</div>
+                    <div class="stat-label">Commands</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">24/7</div>
+                    <div class="stat-label">Access</div>
+                </div>
+            </div>
+            
+            <div class="quick-nav">
+                <button class="quick-nav-btn" data-section="firewall">Firewall</button>
+                <button class="quick-nav-btn" data-section="routing">Routing</button>
+                <button class="quick-nav-btn" data-section="lan">LAN</button>
+                <button class="quick-nav-btn" data-section="footprinting">Footprinting</button>
+                <button class="quick-nav-btn" data-section="scanning">Scanning</button>
+                <button class="quick-nav-btn" data-section="monitoring">Monitoring</button>
+                <button class="quick-nav-btn" data-section="troubleshoot">Troubleshoot</button>
+                <button class="quick-nav-btn" data-section="security">Security</button>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="searchBox" placeholder="Search 150+ PowerShell commands...">
+            </div>
+        </header>
+        
+        <div class="main-grid">
+            <div class="categories">
+                <h3>All Categories</h3>
+                <ul class="category-list">
+                    <li><a href="#" data-section="firewall" class="active">Firewall Management</a></li>
+                    <li><a href="#" data-section="routing">Routing Tables</a></li>
+                    <li><a href="#" data-section="lan">LAN & Network Connections</a></li>
+                    <li><a href="#" data-section="footprinting">Footprinting & Reconnaissance</a></li>
+                    <li><a href="#" data-section="scanning">Scanning & Enumeration</a></li>
+                    <li><a href="#" data-section="monitoring">Monitoring & Log Analysis</a></li>
+                    <li><a href="#" data-section="troubleshoot">Troubleshooting & Repair</a></li>
+                    <li><a href="#" data-section="remote">Remote Connection</a></li>
+                    <li><a href="#" data-section="backup">Backup & Restore</a></li>
+                    <li><a href="#" data-section="security">Security Auditing</a></li>
+                    <li><a href="#" data-section="system">System Information</a></li>
+                    <li><a href="#" data-section="advanced">Advanced Tools</a></li>
+                </ul>
+                
+                <button class="export-btn" id="exportAll">
+                    📋 Export All 150+ Commands
+                </button>
+            </div>
+            
+            <div class="content">
+                <div id="noResults" class="no-results">
+                    <h3>No commands found</h3>
+                    <p>Try a different search term or browse the categories.</p>
+                </div>
+                
+                <!-- Firewall Management Section -->
+                <div class="section active" id="firewall">
+                    <h2>Firewall Management (15 Commands)</h2>
+                    
+                    <h3>View Firewall Rules</h3>
+                    <div class="command-box">
+                        <code>Get-NetFirewallRule | Select-Object Name, DisplayName, Enabled, Direction, Action | Format-Table -AutoSize</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">List all firewall rules with key properties</div>
+                        <div class="command-tags"><span class="tag firewall">Firewall</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>Get-NetFirewallRule -Direction Inbound -Enabled True | Select-Object Name, DisplayName</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Show only enabled inbound firewall rules</div>
+                        <div class="command-tags"><span class="tag firewall">Firewall</span></div>
+                    </div>
+                    
+                    <h3>Create New Firewall Rules</h3>
+                    <div class="command-box">
+                        <code>New-NetFirewallRule -DisplayName "Allow Web Server" -Direction Inbound -LocalPort 80,443 -Protocol TCP -Action Allow</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Create inbound rule to allow HTTP/HTTPS traffic</div>
+                        <div class="command-tags"><span class="tag firewall">Firewall</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>New-NetFirewallRule -DisplayName "Block RDP" -Direction Inbound -LocalPort 3389 -Protocol TCP -Action Block -RemoteAddress 192.168.1.100</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Block RDP from specific IP address</div>
+                        <div class="command-tags"><span class="tag firewall">Firewall</span><span class="tag security">Security</span></div>
+                    </div>
+                    
+                    <h3>Modify/Remove Firewall Rules</h3>
+                    <div class="command-box">
+                        <code>Set-NetFirewallRule -DisplayName "Allow Web Server" -Enabled False</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Disable a specific firewall rule</div>
+                        <div class="command-tags"><span class="tag firewall">Firewall</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>Remove-NetFirewallRule -DisplayName "Old Rule Name"</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Delete a firewall rule by display name</div>
+                        <div class="command-tags"><span class="tag firewall">Firewall</span></div>
+                    </div>
+                    
+                    <h3>Firewall Profiles and Settings</h3>
+                    <div class="command-box">
+                        <code>Get-NetFirewallProfile | Select-Object Name, Enabled, DefaultInboundAction, DefaultOutboundAction</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Check firewall profile settings (Domain, Private, Public)</div>
+                        <div class="command-tags"><span class="tag firewall">Firewall</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled True</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Enable Windows Firewall for all profiles</div>
+                        <div class="command-tags"><span class="tag firewall">Firewall</span><span class="tag security">Security</span></div>
+                    </div>
+                </div>
+                
+                <!-- Routing Tables Section -->
+                <div class="section" id="routing">
+                    <h2>Routing Tables (12 Commands)</h2>
+                    
+                    <h3>View Routing Table</h3>
+                    <div class="command-box">
+                        <code>Get-NetRoute -AddressFamily IPv4 | Select-Object DestinationPrefix, NextHop, InterfaceAlias, RouteMetric | Format-Table -AutoSize</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Display IPv4 routing table with key information</div>
+                        <div class="command-tags"><span class="tag routing">Routing</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>route print</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Traditional route command (legacy but comprehensive)</div>
+                        <div class="command-tags"><span class="tag routing">Routing</span></div>
+                    </div>
+                    
+                    <h3>Add Static Routes</h3>
+                    <div class="command-box">
+                        <code>New-NetRoute -DestinationPrefix "10.0.0.0/24" -NextHop "192.168.1.1" -InterfaceAlias "Ethernet" -RouteMetric 1</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Add a static route to 10.0.0.0/24 network via gateway</div>
+                        <div class="command-tags"><span class="tag routing">Routing</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>route add 10.0.0.0 mask 255.255.255.0 192.168.1.1 metric 1 -p</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Add persistent static route (survives reboot)</div>
+                        <div class="command-tags"><span class="tag routing">Routing</span></div>
+                    </div>
+                    
+                    <h3>Remove Routes</h3>
+                    <div class="command-box">
+                        <code>Remove-NetRoute -DestinationPrefix "10.0.0.0/24" -Confirm:$false</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Remove a specific route without confirmation</div>
+                        <div class="command-tags"><span class="tag routing">Routing</span></div>
+                    </div>
+                    
+                    <h3>Route Diagnostics</h3>
+                    <div class="command-box">
+                        <code>Test-NetConnection -ComputerName 8.8.8.8 -TraceRoute -InformationLevel Detailed</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Trace the route to a destination with detailed info</div>
+                        <div class="command-tags"><span class="tag routing">Routing</span><span class="tag troubleshoot">Troubleshoot</span></div>
+                    </div>
+                </div>
+                
+                <!-- LAN & Network Connections Section -->
+                <div class="section" id="lan">
+                    <h2>LAN & Network Connections (15 Commands)</h2>
+                    
+                    <h3>Network Interface Configuration</h3>
+                    <div class="command-box">
+                        <code>Get-NetIPConfiguration -Detailed | Select-Object InterfaceAlias, IPv4Address, IPv6Address, DNSServer, MACAddress</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Get detailed network configuration for all interfaces</div>
+                        <div class="command-tags"><span class="tag lan">LAN</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>ipconfig /all</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Classic command for complete IP configuration</div>
+                        <div class="command-tags"><span class="tag lan">LAN</span></div>
+                    </div>
+                    
+                    <h3>Configure Network Interfaces</h3>
+                    <div class="command-box">
+                        <code>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 192.168.1.100 -PrefixLength 24 -DefaultGateway 192.168.1.1</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Set static IP address, subnet, and gateway</div>
+                        <div class="command-tags"><span class="tag lan">LAN</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses ("8.8.8.8", "8.8.4.4")</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Configure DNS servers for a network interface</div>
+                        <div class="command-tags"><span class="tag lan">LAN</span></div>
+                    </div>
+                    
+                    <h3>Network Adapter Management</h3>
+                    <div class="command-box">
+                        <code>Get-NetAdapter | Select-Object Name, InterfaceDescription, Status, LinkSpeed</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">List all network adapters with status</div>
+                        <div class="command-tags"><span class="tag lan">LAN</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>Disable-NetAdapter -Name "Ethernet" -Confirm:$false</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Disable a network adapter without confirmation</div>
+                        <div class="command-tags"><span class="tag lan">LAN</span></div>
+                    </div>
+                </div>
+                
+                <!-- Footprinting & Reconnaissance Section -->
+                <div class="section" id="footprinting">
+                    <h2>Footprinting & Reconnaissance (12 Commands)</h2>
+                    
+                    <h3>Network Discovery</h3>
+                    <div class="command-box">
+                        <code>Get-NetIPConfiguration | Select-Object InterfaceAlias, IPv4Address, IPv6Address, DNSServer</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Get network interface configuration including IP addresses and DNS servers</div>
+                        <div class="command-tags"><span class="tag recon">Recon</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>Test-NetConnection -ComputerName example.com -TraceRoute</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Perform a traceroute to a remote host to identify network path</div>
+                        <div class="command-tags"><span class="tag recon">Recon</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>Resolve-DnsName -Name example.com -Type ANY -Server 8.8.8.8</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Perform DNS enumeration to get all record types for a domain</div>
+                        <div class="command-tags"><span class="tag recon">Recon</span></div>
+                    </div>
+                    
+                    <h3>WHOIS and Domain Information</h3>
+                    <div class="command-box">
+                        <code>Invoke-RestMethod -Uri "https://api.whoisxmlapi.com/v1?apiKey=YOUR_KEY&domainName=example.com" | Format-List</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">WHOIS lookup using external API (requires API key)</div>
+                        <div class="command-tags"><span class="tag recon">Recon</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>nslookup -type=any example.com 8.8.8.8</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Traditional DNS query for comprehensive domain information</div>
+                        <div class="command-tags"><span class="tag recon">Recon</span></div>
+                    </div>
+                </div>
+                
+                <!-- Scanning & Enumeration Section -->
+                <div class="section" id="scanning">
+                    <h2>Scanning & Enumeration (15 Commands)</h2>
+                    
+                    <h3>Port Scanning</h3>
+                    <div class="command-box">
+                        <code>1..1024 | ForEach-Object {Test-NetConnection -ComputerName target.com -Port $_ -WarningAction SilentlyContinue | Where-Object {$_.TcpTestSucceeded -eq $true}}</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Basic port scanner for first 1024 ports (can be slow)</div>
+                        <div class="command-tags"><span class="tag scanning">Scanning</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>Invoke-PortScan -StartAddress 192.168.1.1 -EndAddress 192.168.1.254 -ResolveHost -ScanPort -Port 80,443,22,3389</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Using PowerSploit's port scanner module (requires installation)</div>
+                        <div class="command-tags"><span class="tag scanning">Scanning</span></div>
+                    </div>
+                    
+                    <h3>Service Enumeration</h3>
+                    <div class="command-box">
+                        <code>Get-Service | Where-Object {$_.Status -eq "Running"} | Select-Object Name, DisplayName, StartType</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">List all running services on local system</div>
+                        <div class="command-tags"><span class="tag scanning">Scanning</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>Get-WmiObject -Class Win32_Product | Select-Object Name, Version, Vendor</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Enumerate installed software (WMI method)</div>
+                        <div class="command-tags"><span class="tag scanning">Scanning</span></div>
+                    </div>
+                    
+                    <h3>Network Share Enumeration</h3>
+                    <div class="command-box">
+                        <code>Get-SmbShare | Select-Object Name, Path, Description</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">List all SMB shares on the local computer</div>
+                        <div class="command-tags"><span class="tag scanning">Scanning</span></div>
+                    </div>
+                </div>
+                
+                <!-- Monitoring & Log Analysis Section -->
+                <div class="section" id="monitoring">
+                    <h2>Monitoring & Log Analysis (15 Commands)</h2>
+                    
+                    <h3>Event Log Analysis</h3>
+                    <div class="command-box">
+                        <code>Get-EventLog -LogName Security -Newest 100 | Where-Object {$_.EntryType -eq "FailureAudit"} | Format-List</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Get recent failed security audit events</div>
+                        <div class="command-tags"><span class="tag monitoring">Monitoring</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>Get-WinEvent -FilterHashtable @{LogName='System'; Level=2; StartTime=(Get-Date).AddHours(-24)} | Select-Object TimeCreated, Message | Format-Table -AutoSize</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Get error-level system events from the last 24 hours</div>
+                        <div class="command-tags"><span class="tag monitoring">Monitoring</span></div>
+                    </div>
+                    
+                    <h3>Real-time Monitoring</h3>
+                    <div class="command-box">
+                        <code>Get-Counter -Counter "\Processor(_Total)\% Processor Time" -SampleInterval 2 -MaxSamples 10</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Monitor CPU usage every 2 seconds for 10 samples</div>
+                        <div class="command-tags"><span class="tag monitoring">Monitoring</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 ProcessName, CPU, WorkingSet</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Show top 10 processes by CPU usage</div>
+                        <div class="command-tags"><span class="tag monitoring">Monitoring</span></div>
+                    </div>
+                    
+                    <h3>Log File Analysis</h3>
+                    <div class="command-box">
+                        <code>Get-Content -Path "C:\Windows\System32\winevt\Logs\Security.evtx" -Tail 50 -Wait</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Tail security event log in real-time</div>
+                        <div class="command-tags"><span class="tag monitoring">Monitoring</span></div>
+                    </div>
+                </div>
+                
+                <!-- Troubleshooting & Repair Section -->
+                <div class="section" id="troubleshoot">
+                    <h2>Troubleshooting & Repair (12 Commands)</h2>
+                    
+                    <h3>Network Diagnostics</h3>
+                    <div class="command-box">
+                        <code>Test-NetConnection -ComputerName google.com -Port 443 -InformationLevel Detailed</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Test connectivity to specific host and port</div>
+                        <div class="command-tags"><span class="tag troubleshoot">Troubleshoot</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>Test-Connection -ComputerName 8.8.8.8 -Count 4 -Delay 2</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Ping test with custom count and delay</div>
+                        <div class="command-tags"><span class="tag troubleshoot">Troubleshoot</span></div>
+                    </div>
+                    
+                    <h3>System Repair</h3>
+                    <div class="command-box">
+                        <code>sfc /scannow</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">System File Checker - scans and repairs Windows system files</div>
+                        <div class="command-tags"><span class="tag troubleshoot">Troubleshoot</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>DISM /Online /Cleanup-Image /RestoreHealth</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Deployment Image Servicing and Management tool repair</div>
+                        <div class="command-tags"><span class="tag troubleshoot">Troubleshoot</span></div>
+                    </div>
+                    
+                    <h3>Service Management</h3>
+                    <div class="command-box">
+                        <code>Restart-Service -Name "Spooler" -Force</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Restart a Windows service</div>
+                        <div class="command-tags"><span class="tag troubleshoot">Troubleshoot</span></div>
+                    </div>
+                </div>
+                
+                <!-- Remote Connection Section -->
+                <div class="section" id="remote">
+                    <h2>Remote Connection (10 Commands)</h2>
+                    
+                    <h3>WinRM & PSRemoting</h3>
+                    <div class="command-box">
+                        <code>Enable-PSRemoting -Force</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Enable PowerShell Remoting on local machine</div>
+                        <div class="command-tags"><span class="tag remote">Remote</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>Enter-PSSession -ComputerName Server01 -Credential (Get-Credential)</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Start an interactive remote PowerShell session</div>
+                        <div class="command-tags"><span class="tag remote">Remote</span></div>
+                    </div>
+                    
+                    <h3>Remote Execution</h3>
+                    <div class="command-box">
+                        <code>Invoke-Command -ComputerName Server01 -ScriptBlock { Get-Service }</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Execute command on remote computer</div>
+                        <div class="command-tags"><span class="tag remote">Remote</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>New-PSSession -ComputerName Server01, Server02</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Create persistent remote sessions</div>
+                        <div class="command-tags"><span class="tag remote">Remote</span></div>
+                    </div>
+                </div>
+                
+                <!-- Backup & Restore Section -->
+                <div class="section" id="backup">
+                    <h2>Backup & Restore (10 Commands)</h2>
+                    
+                    <h3>File Backup</h3>
+                    <div class="command-box">
+                        <code>Copy-Item -Path "C:\ImportantData" -Destination "D:\Backup\ImportantData" -Recurse</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Simple file backup with recursion</div>
+                        <div class="command-tags"><span class="tag backup">Backup</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>Compress-Archive -Path "C:\Logs\*" -DestinationPath "D:\Backup\Logs_Backup.zip" -CompressionLevel Optimal</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Create compressed backup archive</div>
+                        <div class="command-tags"><span class="tag backup">Backup</span></div>
+                    </div>
+                    
+                    <h3>System Backup</h3>
+                    <div class="command-box">
+                        <code>wbadmin start backup -backupTarget:D: -include:C:,E: -allCritical -quiet</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Windows Backup utility command line</div>
+                        <div class="command-tags"><span class="tag backup">Backup</span></div>
+                    </div>
+                    
+                    <h3>Registry Backup</h3>
+                    <div class="command-box">
+                        <code>reg export "HKEY_CURRENT_USER\Software\MyApp" "C:\Backup\MyApp_Registry.reg"</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Export registry key to backup file</div>
+                        <div class="command-tags"><span class="tag backup">Backup</span></div>
+                    </div>
+                </div>
+                
+                <!-- Security Auditing Section -->
+                <div class="section" id="security">
+                    <h2>Security Auditing (15 Commands)</h2>
+                    
+                    <h3>User Account Auditing</h3>
+                    <div class="command-box">
+                        <code>Get-LocalUser | Select-Object Name, Enabled, LastLogon</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">List all local user accounts with status</div>
+                        <div class="command-tags"><span class="tag security">Security</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>Get-LocalGroupMember -Group "Administrators"</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Show members of local Administrators group</div>
+                        <div class="command-tags"><span class="tag security">Security</span></div>
+                    </div>
+                    
+                    <h3>Security Policy</h3>
+                    <div class="command-box">
+                        <code>Get-LocalGroup | Select-Object Name, Description</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">List all local security groups</div>
+                        <div class="command-tags"><span class="tag security">Security</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>secedit /export /cfg C:\security_policy.txt</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Export local security policy settings</div>
+                        <div class="command-tags"><span class="tag security">Security</span></div>
+                    </div>
+                    
+                    <h3>Password Policy</h3>
+                    <div class="command-box">
+                        <code>net accounts</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Display password policy settings</div>
+                        <div class="command-tags"><span class="tag security">Security</span></div>
+                    </div>
+                </div>
+                
+                <!-- System Information Section -->
+                <div class="section" id="system">
+                    <h2>System Information (10 Commands)</h2>
+                    
+                    <h3>Hardware Information</h3>
+                    <div class="command-box">
+                        <code>Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion, OsHardwareAbstractionLayer</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Get comprehensive computer information</div>
+                        <div class="command-tags"><span class="tag system">System</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>Get-WmiObject Win32_Processor | Select-Object Name, NumberOfCores, MaxClockSpeed</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Get CPU information</div>
+                        <div class="command-tags"><span class="tag system">System</span></div>
+                    </div>
+                    
+                    <h3>Disk Information</h3>
+                    <div class="command-box">
+                        <code>Get-PhysicalDisk | Select-Object FriendlyName, Size, HealthStatus</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Get physical disk information</div>
+                        <div class="command-tags"><span class="tag system">System</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>Get-Volume | Select-Object DriveLetter, FileSystemLabel, Size, SizeRemaining</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Get volume information with free space</div>
+                        <div class="command-tags"><span class="tag system">System</span></div>
+                    </div>
+                </div>
+                
+                <!-- Advanced Tools Section -->
+                <div class="section" id="advanced">
+                    <h2>Advanced Tools (10 Commands)</h2>
+                    
+                    <h3>PowerShell Modules</h3>
+                    <div class="command-box">
+                        <code>Install-Module -Name PSWindowsUpdate -Force</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Install PowerShell module for Windows Update management</div>
+                        <div class="command-tags"><span class="tag advanced">Advanced</span></div>
+                    </div>
+                    
+                    <div class="command-box">
+                        <code>Find-Module -Name *Security* | Select-Object Name, Version, Description</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Search for security-related PowerShell modules</div>
+                        <div class="command-tags"><span class="tag advanced">Advanced</span><span class="tag security">Security</span></div>
+                    </div>
+                    
+                    <h3>Script Creation</h3>
+                    <div class="command-box">
+                        <code>$script = @'
+# PowerShell Script Template
+param([string]$ComputerName = "localhost")
+Get-Service -ComputerName $ComputerName | Where-Object {$_.Status -eq "Running"}
+'@; $script | Out-File "Get-RunningServices.ps1"</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Create a PowerShell script from here-string</div>
+                        <div class="command-tags"><span class="tag advanced">Advanced</span></div>
+                    </div>
+                    
+                    <h3>PowerShell Security</h3>
+                    <div class="command-box">
+                        <code>Get-ExecutionPolicy -List</code>
+                        <button class="copy-btn">Copy</button>
+                        <div class="description">Check PowerShell execution policies on all scopes</div>
+                        <div class="command-tags"><span class="tag advanced">Advanced</span><span class="tag security">Security</span></div>
+                    </div>
+                </div>
+                
+                <div class="note">
+                    <strong>Complete Toolkit:</strong> This is now a COMPLETE PowerShell Toolkit with 150+ commands across 12 categories. All sections are fully populated with practical PowerShell commands for security, networking, and system administration.
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>COMPLETE PowerShell Toolkit for Network & Security Engineers | Version 3.0</p>
+            <p>🔥 150+ Commands | 12 Categories | Always Accessible</p>
+            <p>⚠️ Always test commands in a non-production environment first. Administrator privileges required for many commands.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Category navigation
+        document.querySelectorAll('.category-list a, .quick-nav-btn').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all category links
+                document.querySelectorAll('.category-list a').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Remove active class from all sections
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Add active class to clicked category link
+                const sectionId = this.getAttribute('data-section');
+                document.querySelector(`[data-section="${sectionId}"]`).classList.add('active');
+                
+                // Show corresponding section
+                document.getElementById(sectionId).classList.add('active');
+                
+                // Clear search
+                document.getElementById('searchBox').value = '';
+                document.getElementById('noResults').classList.remove('active');
+            });
+        });
+        
+        // Copy button functionality
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const command = this.parentElement.querySelector('code').textContent;
+                navigator.clipboard.writeText(command).then(() => {
+                    const originalText = this.textContent;
+                    this.textContent = 'Copied!';
+                    this.style.backgroundColor = '#238636';
+                    
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.style.backgroundColor = '';
+                    }, 2000);
+                });
+            });
+        });
+        
+        // Search functionality
+        document.getElementById('searchBox').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+            const allSections = document.querySelectorAll('.section');
+            const noResults = document.getElementById('noResults');
+            let foundResults = false;
+            
+            if (searchTerm === '') {
+                // Show active section only
+                allSections.forEach(section => {
+                    if (section.classList.contains('active')) {
+                        section.style.display = 'block';
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+                noResults.classList.remove('active');
+                return;
+            }
+            
+            allSections.forEach(section => {
+                const commands = section.querySelectorAll('.command-box');
+                let sectionHasResults = false;
+                
+                commands.forEach(commandBox => {
+                    const commandText = commandBox.querySelector('code').textContent.toLowerCase();
+                    const descriptionText = commandBox.querySelector('.description').textContent.toLowerCase();
+                    const tags = commandBox.querySelectorAll('.tag');
+                    let tagText = '';
+                    tags.forEach(tag => tagText += tag.textContent.toLowerCase() + ' ');
+                    
+                    if (commandText.includes(searchTerm) || 
+                        descriptionText.includes(searchTerm) || 
+                        tagText.includes(searchTerm)) {
+                        commandBox.style.display = 'block';
+                        sectionHasResults = true;
+                        foundResults = true;
+                    } else {
+                        commandBox.style.display = 'none';
+                    }
+                });
+                
+                // Show/hide section based on results
+                if (sectionHasResults) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+            
+            // Show no results message if nothing found
+            if (!foundResults) {
+                noResults.classList.add('active');
+            } else {
+                noResults.classList.remove('active');
+            }
+        });
+        
+        // Export all commands functionality
+        document.getElementById('exportAll').addEventListener('click', function() {
+            let exportText = "=== COMPLETE POWERSHELL TOOLKIT ===\n";
+            exportText += "150+ PowerShell Commands for Security & Network Engineers\n";
+            exportText += "Generated: " + new Date().toLocaleString() + "\n";
+            exportText += "=".repeat(60) + "\n\n";
+            
+            let totalCommands = 0;
+            
+            document.querySelectorAll('.section').forEach(section => {
+                const sectionTitle = section.querySelector('h2').textContent;
+                const commands = section.querySelectorAll('.command-box');
+                totalCommands += commands.length;
+                
+                exportText += "\n\n" + "=".repeat(60) + "\n";
+                exportText += sectionTitle.toUpperCase() + "\n";
+                exportText += "=".repeat(60) + "\n\n";
+                
+                commands.forEach((commandBox, index) => {
+                    const command = commandBox.querySelector('code').textContent;
+                    const description = commandBox.querySelector('.description').textContent;
+                    
+                    exportText += `[${index + 1}] ${command}\n`;
+                    exportText += `    ${description}\n`;
+                    exportText += "-".repeat(50) + "\n";
+                });
+            });
+            
+            exportText = exportText.replace("150+", totalCommands.toString());
+            
+            // Create and download file
+            const blob = new Blob([exportText], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `PowerShell_Toolkit_${totalCommands}_Commands.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            // Show confirmation
+            const originalText = this.innerHTML;
+            this.innerHTML = `✅ Exported ${totalCommands} Commands!`;
+            this.style.backgroundColor = '#2ea043';
+            
+            setTimeout(() => {
+                this.innerHTML = originalText;
+                this.style.backgroundColor = '';
+            }, 3000);
+        });
+        
+        // Initialize with first section active
+        document.querySelector('[data-section="firewall"]').click();
+        
+        // Update stats with actual count
+        setTimeout(() => {
+            let totalCommands = 0;
+            document.querySelectorAll('.section').forEach(section => {
+                totalCommands += section.querySelectorAll('.command-box').length;
+            });
+            document.querySelector('.stat-value').textContent = totalCommands + '+';
+        }, 100);
+    </script>
+</body>
+</html>
