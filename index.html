@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Network Engineer — Pre-Diagnostic Toolkit</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Tahoma,sans-serif}
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#21262d;--border:#30363d;--text:#c9d1d9;--muted:#8b949e;--blue:#58a6ff;--green:#7ee787;--orange:#d29922;--red:#f85149;--purple:#bc8cff}
+body{background:var(--bg);color:var(--text);line-height:1.55}
+.container{max-width:1500px;margin:auto;padding:22px}
+header{padding:28px 0 22px;border-bottom:1px solid var(--border);margin-bottom:22px}
+h1{font-size:2.4rem;color:var(--blue);margin-bottom:8px}
+.subtitle{color:var(--muted);max-width:900px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.badge{background:var(--panel2);border:1px solid var(--border);padding:6px 10px;border-radius:20px;font-size:13px}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:22px}
+.sidebar{position:sticky;top:15px;height:max-content;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px}
+.sidebar h3{color:var(--blue);margin-bottom:12px}
+.phase-link{display:block;color:var(--text);text-decoration:none;padding:10px 12px;border-radius:6px;margin-bottom:5px;border:1px solid transparent}
+.phase-link:hover,.phase-link.active{background:#1f6feb;color:#fff}
+.main{min-width:0}
+.phase{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:24px;margin-bottom:20px}
+.phase-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:20px}
+.phase-number{color:var(--green);font-weight:700;font-size:13px;text-transform:uppercase}
+.phase h2{color:var(--blue);font-size:1.65rem;margin:3px 0}
+.phase-intro{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:16px}
+.card h3{color:var(--green);font-size:1rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:13px;margin-bottom:10px}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}
+input,textarea,select{width:100%;background:#0d1117;color:var(--text);border:1px solid var(--border);border-radius:6px;padding:10px;font-size:14px}
+textarea{min-height:105px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue)}
+.command{position:relative;background:#010409;border:1px solid var(--border);border-radius:6px;padding:13px;padding-right:75px;margin-top:9px}
+.command code{font-family:Consolas,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e6edf3}
+.copy{position:absolute;right:8px;top:8px;background:#238636;color:white;border:0;border-radius:5px;padding:6px 9px;cursor:pointer}
+.copy:hover{background:#2ea043}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+button.primary,button.secondary,button.danger{border:0;border-radius:6px;padding:11px 15px;color:white;cursor:pointer;font-weight:600}
+.primary{background:#1f6feb}.secondary{background:#238636}.danger{background:#b62324}
+.primary:hover{background:#388bfd}.secondary:hover{background:#2ea043}
+.report{background:#010409;border:1px solid var(--border);border-radius:8px;padding:18px}
+.report pre{white-space:pre-wrap;word-break:break-word;color:#d1d9e0;font-family:Consolas,monospace;font-size:13px}
+.callout{border-left:4px solid var(--blue);background:rgba(56,139,253,.08);padding:13px 15px;margin:15px 0;border-radius:0 6px 6px 0}
+.warning{border-left-color:var(--orange);background:rgba(210,153,34,.08)}
+.success{border-left-color:var(--green);background:rgba(46,160,67,.08)}
+.command-list{margin-top:10px}
+.command-list h4{color:var(--muted);margin-top:15px}
+details{margin-top:10px;border:1px solid var(--border);border-radius:7px;padding:10px;background:#0d1117}
+summary{cursor:pointer;color:var(--blue);font-weight:600}
+.small{font-size:12px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:25px 0}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto}.grid{grid-template-columns:1fr}h1{font-size:1.9rem}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>Network Engineer — Pre-Diagnostic Toolkit</h1>
+<p class="subtitle">Capture the client story first, then the environment, then evidence. Generate a clean, phase-by-phase AI diagnostic package instead of dumping thousands of raw command lines.</p>
+<div class="badges">
+<span class="badge">READ-FIRST</span><span class="badge">STRUCTURED EVIDENCE</span><span class="badge">AI-READY REPORT</span><span class="badge">NO CONFIGURATION CHANGES</span>
+</div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+<h3>Diagnostic Flow</h3>
+<a class="phase-link active" href="#p1">01 — Client & Issue</a>
+<a class="phase-link" href="#p2">02 — Environment</a>
+<a class="phase-link" href="#p3">03 — IP / LAN</a>
+<a class="phase-link" href="#p4">04 — DNS / DHCP</a>
+<a class="phase-link" href="#p5">05 — Routing / Internet</a>
+<a class="phase-link" href="#p6">06 — Services / Ports</a>
+<a class="phase-link" href="#p7">07 — Security / VPN / Logs</a>
+<a class="phase-link" href="#p8">08 — Issue-Specific Tests</a>
+<a class="phase-link" href="#p9">09 — AI Package</a>
+</aside>
+
+<main class="main">
+
+<section class="phase" id="p1">
+<div class="phase-head"><div><div class="phase-number">Phase 01</div><h2>Client & Issue Statement</h2><p class="phase-intro">Capture what the client needs before running diagnostic commands.</p></div></div>
+<div class="callout success"><b>Rule:</b> Write the problem in plain language first. Do not interpret it yet.</div>
+<div class="grid">
+<div class="card">
+<h3>Client Information</h3>
+<label>Client / Company</label><input data-field="client" placeholder="ABC Pvt Ltd">
+<label>Site / Location</label><input data-field="site" placeholder="Pune Office">
+<label>Contact Person</label><input data-field="contact" placeholder="Name">
+<label>Engineer</label><input data-field="engineer" placeholder="Engineer name">
+<label>Date / Time</label><input data-field="datetime" type="datetime-local">
+</div>
+<div class="card">
+<h3>Issue Information</h3>
+<label>Exact client complaint</label><textarea data-field="complaint" placeholder="Example: All users cannot access the internet since 10:30 AM."></textarea>
+<label>Who is affected?</label><input data-field="affected" placeholder="1 user / department / all users">
+<label>Started when?</label><input data-field="started" placeholder="Today 10:30 AM">
+<label>Intermittent or permanent?</label><input data-field="behavior" placeholder="Intermittent / Permanent">
+<label>Recent changes?</label><textarea data-field="changes" placeholder="ISP change, router change, new switch, Windows update, etc."></textarea>
+</div>
+</div>
+</section>
+
+<section class="phase" id="p2">
+<div class="phase-head"><div><div class="phase-number">Phase 02</div><h2>Environment Discovery</h2><p class="phase-intro">Establish what machine, adapter and network context you are diagnosing.</p></div></div>
+<div class="grid">
+<div class="card"><h3>System Snapshot</h3><label>Collected output / summary</label><textarea data-field="system" placeholder="Hostname, username, OS/version, uptime, manufacturer, model, RAM, CPU, disk..."></textarea>
+<div class="command"><code>Get-ComputerInfo | Select-Object CsName, CsUserName, WindowsProductName, WindowsVersion, OsBuildNumber</code><button class="copy" onclick="copyCmd(this)">Copy</button></div>
+<div class="command"><code>Get-CimInstance Win32_OperatingSystem | Select-Object LastBootUpTime, TotalVisibleMemorySize, FreePhysicalMemory</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+<div class="card"><h3>Network Adapters</h3><label>Collected output / summary</label><textarea data-field="adapters" placeholder="Adapter name, status, MAC, link speed, driver..."></textarea>
+<div class="command"><code>Get-NetAdapter | Select-Object Name, InterfaceDescription, Status, MacAddress, LinkSpeed</code><button class="copy" onclick="copyCmd(this)">Copy</button></div>
+<div class="command"><code>Get-NetIPConfiguration -Detailed</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+</div>
+</section>
+
+<section class="phase" id="p3">
+<div class="phase-head"><div><div class="phase-number">Phase 03</div><h2>IP / Subnet / Gateway / LAN</h2><p class="phase-intro">Build the local network picture and identify the local fault boundary.</p></div></div>
+<div class="grid">
+<div class="card"><h3>Addressing</h3><label>Structured result</label><textarea data-field="ip" placeholder="Interface | IPv4 | Prefix/Subnet | Network | Gateway | DHCP server"></textarea>
+<div class="command"><code>Get-NetIPConfiguration -Detailed</code><button class="copy" onclick="copyCmd(this)">Copy</button></div>
+<div class="command"><code>ipconfig /all</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+<div class="card"><h3>ARP / Neighbor Table</h3><label>Collected output / important entries</label><textarea data-field="arp" placeholder="Gateway IP/MAC, suspicious duplicate IPs, important neighbors..."></textarea>
+<div class="command"><code>arp -a</code><button class="copy" onclick="copyCmd(this)">Copy</button></div>
+<div class="command"><code>Get-NetNeighbor | Sort-Object InterfaceIndex,IPAddress</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+<div class="card"><h3>Local Connectivity</h3><label>Results</label><textarea data-field="localtests" placeholder="Gateway ping: PASS/FAIL, latency, packet loss..."></textarea>
+<div class="command"><code>Test-Connection -ComputerName (Get-NetRoute -DestinationPrefix '0.0.0.0/0').NextHop -Count 4</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+</div>
+</section>
+
+<section class="phase" id="p4">
+<div class="phase-head"><div><div class="phase-number">Phase 04</div><h2>DNS / DHCP</h2><p class="phase-intro">Separate addressing/lease problems from name-resolution problems.</p></div></div>
+<div class="grid">
+<div class="card"><h3>DNS Configuration</h3><label>Results</label><textarea data-field="dns" placeholder="DNS servers, suffix, internal/public resolution results, failures..."></textarea>
+<div class="command"><code>Get-DnsClientServerAddress -AddressFamily IPv4</code><button class="copy" onclick="copyCmd(this)">Copy</button></div>
+<div class="command"><code>Get-DnsClient | Select-Object InterfaceAlias,ConnectionSpecificSuffix,RegisterThisConnectionsAddress</code><button class="copy" onclick="copyCmd(this)">Copy</button></div>
+<div class="command"><code>Resolve-DnsName google.com</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+<div class="card"><h3>DHCP</h3><label>Results</label><textarea data-field="dhcp" placeholder="DHCP enabled, server, lease times, assigned IP/gateway/DNS..."></textarea>
+<div class="command"><code>ipconfig /all</code><button class="copy" onclick="copyCmd(this)">Copy</button></div>
+<div class="command"><code>Get-NetIPConfiguration -Detailed</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+<div class="card"><h3>Hosts / Proxy</h3><label>Results</label><textarea data-field="proxy" placeholder="Hosts file entries, WinHTTP proxy, browser/enterprise proxy if relevant..."></textarea>
+<div class="command"><code>netsh winhttp show proxy</code><button class="copy" onclick="copyCmd(this)">Copy</button></div>
+<div class="command"><code>Get-Content "$env:SystemRoot\System32\drivers\etc\hosts"</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+</div>
+</section>
+
+<section class="phase" id="p5">
+<div class="phase-head"><div><div class="phase-number">Phase 05</div><h2>Routing / Internet Path</h2><p class="phase-intro">Determine whether the failure is local, gateway, route, DNS, or Internet-path related.</p></div></div>
+<div class="grid">
+<div class="card"><h3>Routing Table</h3><label>Important routes / anomalies</label><textarea data-field="routes" placeholder="Default route, connected networks, VPN routes, unexpected routes..."></textarea>
+<div class="command"><code>Get-NetRoute -AddressFamily IPv4 | Sort-Object RouteMetric</code><button class="copy" onclick="copyCmd(this)">Copy</button></div>
+<div class="command"><code>route print</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+<div class="card"><h3>Connectivity Matrix</h3><label>Record PASS/FAIL and latency</label><textarea data-field="connectivity" placeholder="Gateway: PASS 1ms
+Public IP: PASS 18ms
+Public DNS name: PASS
+HTTPS 443: PASS
+Packet loss: 0%"></textarea>
+<div class="command"><code>Test-NetConnection 8.8.8.8 -InformationLevel Detailed</code><button class="copy" onclick="copyCmd(this)">Copy</button></div>
+<div class="command"><code>Test-NetConnection google.com -Port 443 -InformationLevel Detailed</code><button class="copy" onclick="copyCmd(this)">Copy</button></div>
+<div class="command"><code>Test-NetConnection google.com -TraceRoute</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+</div>
+<div class="callout warning"><b>Do not conclude “ISP problem” only because the Internet is slow.</b> First compare gateway, DNS, packet loss, latency, HTTPS and route evidence.</div>
+</section>
+
+<section class="phase" id="p6">
+<div class="phase-head"><div><div class="phase-number">Phase 06</div><h2>Services / Ports / Application Reachability</h2><p class="phase-intro">Use this phase when a server, application, printer, RDP, SMB or specific port is involved.</p></div></div>
+<div class="grid">
+<div class="card"><h3>Listening Ports</h3><label>Relevant listeners</label><textarea data-field="ports" placeholder="Port | State | PID | Process | expected/not expected"></textarea>
+<div class="command"><code>Get-NetTCPConnection -State Listen | Select-Object LocalAddress,LocalPort,OwningProcess</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+<div class="card"><h3>Services</h3><label>Relevant service status</label><textarea data-field="services" placeholder="Service | Status | Startup Type | expected/not expected"></textarea>
+<div class="command"><code>Get-Service | Sort-Object Status,DisplayName</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+<div class="card"><h3>Specific Port Test</h3><label>Results</label><textarea data-field="porttests" placeholder="Target | Port | DNS result | TCP result | latency"></textarea>
+<div class="command"><code>Test-NetConnection SERVERNAME -Port 443 -InformationLevel Detailed</code><button class="copy" onclick="copyCmd(this)">Copy</button></div>
+<div class="command"><code>Test-NetConnection SERVERNAME -Port 3389 -InformationLevel Detailed</code><button class="copy" onclick="copyCmd(this)">Copy</button></div>
+<div class="command"><code>Test-NetConnection SERVERNAME -Port 445 -InformationLevel Detailed</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+</div>
+</section>
+
+<section class="phase" id="p7">
+<div class="phase-head"><div><div class="phase-number">Phase 07</div><h2>Security / VPN / Logs</h2><p class="phase-intro">Capture security controls and recent evidence without changing the client's configuration.</p></div></div>
+<div class="grid">
+<div class="card"><h3>Firewall</h3><label>Summary / relevant rules</label><textarea data-field="firewall" placeholder="Profiles enabled, default actions, relevant blocked/allowed rules..."></textarea>
+<div class="command"><code>Get-NetFirewallProfile | Select-Object Name,Enabled,DefaultInboundAction,DefaultOutboundAction</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+<div class="card"><h3>VPN</h3><label>VPN state / adapter / routes / DNS</label><textarea data-field="vpn" placeholder="VPN connected? Adapter? Assigned IP? Routes? DNS changes?"></textarea>
+<div class="command"><code>Get-VpnConnection -AllUserConnection</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+<div class="card"><h3>Recent Events</h3><label>Only relevant errors/warnings</label><textarea data-field="events" placeholder="Time | Source | Event ID | severity | concise message"></textarea>
+<div class="command"><code>Get-WinEvent -FilterHashtable @{LogName='System';Level=2;StartTime=(Get-Date).AddHours(-24)} | Select-Object TimeCreated,ProviderName,Id,Message -First 30</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+<div class="card"><h3>Performance Snapshot</h3><label>CPU / RAM / Disk / Network abnormalities</label><textarea data-field="performance" placeholder="CPU %, memory %, disk free %, network errors/discards, abnormal process..."></textarea>
+<div class="command"><code>Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 ProcessName,CPU,WorkingSet</code><button class="copy" onclick="copyCmd(this)">Copy</button></div>
+<div class="command"><code>Get-Volume | Select-Object DriveLetter,FileSystemLabel,Size,SizeRemaining</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+</div>
+</section>
+
+<section class="phase" id="p8">
+<div class="phase-head"><div><div class="phase-number">Phase 08</div><h2>Issue-Specific Diagnostic Tests</h2><p class="phase-intro">Run only the branch that matches the client's problem. This prevents unnecessary command dumping.</p></div></div>
+<div class="grid">
+<div class="card"><h3>🌐 Internet / General Network</h3><p>Gateway → public IP → DNS → HTTPS → route → packet loss.</p><div class="command"><code>Test-NetConnection 8.8.8.8 -InformationLevel Detailed</code><button class="copy" onclick="copyCmd(this)">Copy</button></div><div class="command"><code>Resolve-DnsName google.com</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+<div class="card"><h3>📡 Wi-Fi</h3><p>Capture SSID, signal, channel, link rate and adapter state.</p><div class="command"><code>netsh wlan show interfaces</code><button class="copy" onclick="copyCmd(this)">Copy</button></div><div class="command"><code>netsh wlan show drivers</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+<div class="card"><h3>🖥️ RDP</h3><p>DNS → route → TCP 3389 → listener → service → firewall.</p><div class="command"><code>Test-NetConnection SERVERNAME -Port 3389 -InformationLevel Detailed</code><button class="copy" onclick="copyCmd(this)">Copy</button></div><div class="command"><code>Get-Service TermService</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+<div class="card"><h3>🗄️ SMB / File Share</h3><p>DNS → TCP 445 → share visibility → SMB state.</p><div class="command"><code>Test-NetConnection SERVERNAME -Port 445 -InformationLevel Detailed</code><button class="copy" onclick="copyCmd(this)">Copy</button></div><div class="command"><code>Get-SmbClientConfiguration</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+<div class="card"><h3>🖨️ Printer</h3><p>Printer IP → ARP → ping → print port → spooler.</p><div class="command"><code>Test-NetConnection PRINTER_IP -Port 9100 -InformationLevel Detailed</code><button class="copy" onclick="copyCmd(this)">Copy</button></div><div class="command"><code>Get-Service Spooler</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+<div class="card"><h3>🔐 Security / Suspicious Connectivity</h3><p>Review users, admin group, firewall and active connections without making changes.</p><div class="command"><code>Get-LocalUser | Select-Object Name,Enabled,LastLogon</code><button class="copy" onclick="copyCmd(this)">Copy</button></div><div class="command"><code>Get-NetTCPConnection -State Established</code><button class="copy" onclick="copyCmd(this)">Copy</button></div></div>
+</div>
+<label>Engineer observations / abnormal findings</label>
+<textarea data-field="observations" placeholder="Write only meaningful observations. Example: Gateway responds normally, DNS is healthy, but TCP 443 to application server fails."></textarea>
+</section>
+
+<section class="phase" id="p9">
+<div class="phase-head"><div><div class="phase-number">Phase 09</div><h2>AI Diagnostic Package</h2><p class="phase-intro">Generate a structured report. Empty fields are omitted so the AI receives evidence, not noise.</p></div></div>
+<div class="callout success"><b>AI handoff principle:</b> Client problem → Environment → Network identity → DNS/DHCP → Routing/connectivity → Services/ports → Security/logs → Issue-specific evidence → Observations.</div>
+<div class="actions">
+<button class="primary" onclick="generateReport()">Generate AI Package</button>
+<button class="secondary" onclick="copyReport()">Copy AI Package</button>
+<button class="secondary" onclick="downloadReport()">Download .txt</button>
+<button class="danger" onclick="clearAll()">Clear All</button>
+</div>
+<div class="report"><pre id="reportOutput">Click “Generate AI Package” after entering the collected information.</pre></div>
+</section>
+
+</main>
+</div>
+
+<footer>
+Pre-Diagnostic Toolkit • Evidence first • Do not make configuration changes during initial capture unless the troubleshooting plan explicitly requires it.
+</footer>
+</div>
+
+<script>
+function copyCmd(btn){
+ const text=btn.parentElement.querySelector("code").textContent;
+ navigator.clipboard.writeText(text).then(()=>{
+   const old=btn.textContent;btn.textContent="Copied";setTimeout(()=>btn.textContent=old,1200);
+ });
+}
+function val(key){
+ const el=document.querySelector('[data-field="'+key+'"]');
+ return el ? el.value.trim() : "";
+}
+function add(report,title,key){
+ const v=val(key);
+ if(v) report.push("\\n### "+title+"\\n"+v);
+}
+function generateReport(){
+ let r=[];
+ r.push("============================================================");
+ r.push("NETWORK ENGINEER — PRE-DIAGNOSTIC AI PACKAGE");
+ r.push("Generated: "+new Date().toLocaleString());
+ r.push("============================================================");
+ add(r,"CLIENT / COMPANY","client");
+ add(r,"SITE / LOCATION","site");
+ add(r,"CONTACT PERSON","contact");
+ add(r,"ENGINEER","engineer");
+ add(r,"DATE / TIME","datetime");
+ add(r,"EXACT CLIENT COMPLAINT","complaint");
+ add(r,"AFFECTED USERS / DEVICES","affected");
+ add(r,"ISSUE START TIME","started");
+ add(r,"INTERMITTENT OR PERMANENT","behavior");
+ add(r,"RECENT CHANGES","changes");
+
+ r.push("\\n\\n==================== ENVIRONMENT ====================");
+ add(r,"SYSTEM SNAPSHOT","system");
+ add(r,"NETWORK ADAPTERS","adapters");
+
+ r.push("\\n\\n==================== IP / LAN =======================");
+ add(r,"IP / SUBNET / GATEWAY / DHCP","ip");
+ add(r,"ARP / NEIGHBOR TABLE","arp");
+ add(r,"LOCAL CONNECTIVITY TESTS","localtests");
+
+ r.push("\\n\\n==================== DNS / DHCP =====================");
+ add(r,"DNS CONFIGURATION & RESULTS","dns");
+ add(r,"DHCP INFORMATION","dhcp");
+ add(r,"HOSTS / PROXY","proxy");
+
+ r.push("\\n\\n==================== ROUTING / INTERNET =============");
+ add(r,"ROUTING TABLE / IMPORTANT ROUTES","routes");
+ add(r,"CONNECTIVITY MATRIX","connectivity");
+
+ r.push("\\n\\n==================== SERVICES / PORTS ===============");
+ add(r,"LISTENING PORTS","ports");
+ add(r,"SERVICES","services");
+ add(r,"SPECIFIC PORT TESTS","porttests");
+
+ r.push("\\n\\n==================== SECURITY / VPN / LOGS ==========");
+ add(r,"FIREWALL","firewall");
+ add(r,"VPN","vpn");
+ add(r,"RECENT RELEVANT EVENTS","events");
+ add(r,"PERFORMANCE SNAPSHOT","performance");
+
+ r.push("\\n\\n==================== ISSUE-SPECIFIC ==================");
+ add(r,"ENGINEER OBSERVATIONS / ABNORMAL FINDINGS","observations");
+
+ r.push("\\n\\n============================================================");
+ r.push("AI ANALYSIS INSTRUCTIONS");
+ r.push("============================================================");
+ r.push("Analyze the client issue using ONLY the evidence above.");
+ r.push("1. Summarize the problem in one clear paragraph.");
+ r.push("2. Summarize the environment and network topology visible from the evidence.");
+ r.push("3. Separate confirmed facts from assumptions.");
+ r.push("4. Identify the most probable causes and rank them.");
+ r.push("5. For every probable cause, state the evidence supporting it and evidence against it.");
+ r.push("6. Identify missing information that prevents a confident conclusion.");
+ r.push("7. Give the next diagnostic tests in priority order, starting with the least disruptive/highest-value test.");
+ r.push("8. Do not recommend configuration changes, resets, flushing, disabling, or service restarts until evidence justifies them.");
+ r.push("9. Do not invent infrastructure details that are not present in the package.");
+ r.push("10. Keep the final recommendation practical for a network/security engineer.");
+ document.getElementById("reportOutput").textContent=r.join("\\n");
+}
+function copyReport(){
+ generateReport();
+ navigator.clipboard.writeText(document.getElementById("reportOutput").textContent);
+}
+function downloadReport(){
+ generateReport();
+ const blob=new Blob([document.getElementById("reportOutput").textContent],{type:"text/plain"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="Network_PreDiagnostic_AI_Package_"+new Date().toISOString().slice(0,19).replace(/[:T]/g,"-")+".txt";
+ a.click();URL.revokeObjectURL(a.href);
+}
+function clearAll(){
+ if(!confirm("Clear all captured information?"))return;
+ document.querySelectorAll("input,textarea").forEach(e=>e.value="");
+ document.getElementById("reportOutput").textContent="Click “Generate AI Package” after entering the collected information.";
+}
+document.querySelectorAll(".phase-link").forEach(a=>{
+ a.addEventListener("click",()=>{document.querySelectorAll(".phase-link").forEach(x=>x.classList.remove("active"));a.classList.add("active")});
+});
+</script>
+</body>
+</html>
